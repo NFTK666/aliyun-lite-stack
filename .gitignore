@@ -1,0 +1,7 @@
+*.env
+*.key
+*.crt
+id_*
+.htpasswd
+beszel_data/
+node_modules/

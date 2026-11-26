@@ -1,0 +1,16 @@
+[Unit]
+Description=Beszel Hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=beszel
+Group=beszel
+WorkingDirectory=/opt/beszel
+ExecStart=/usr/local/bin/beszel serve --http 127.0.0.1:8090
+Restart=always
+RestartSec=3
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=ntfy push server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ntfy
+Group=ntfy
+ExecStart=/usr/local/bin/ntfy serve -c /etc/ntfy/server.yml
+Restart=always
+RestartSec=3
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target
