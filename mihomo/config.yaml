@@ -1,0 +1,28 @@
+# mihomo 内核已安装，但当前没有机场订阅，所以只作直连模式运行。
+# 拿到订阅后：取消下面 proxy-providers 的注释、填入 url、把 groups 里的 DIRECT 改成 sub，然后 restart。
+mixed-port: 7890
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+# proxy-providers:
+#   sub:
+#     type: http
+#     url: https://你的机场订阅链接
+#     interval: 3600
+#     path: ./providers/sub.yaml
+#     health-check:
+#       enable: true
+#       url: https://www.gstatic.com/generate_204
+#       interval: 300
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - DIRECT
+
+rules:
+  - MATCH,PROXY

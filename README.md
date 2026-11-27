@@ -39,3 +39,8 @@ journalctl -u beszel-agent -f
 - 密钥、`.env`、`.htpasswd`、证书一律不入库（见 .gitignore）
 - OpenClaw gateway 常驻需要 >1GB 内存，2G 机器上使用内嵌模式 `oc ...`，
   或升级到 4GB 后再 `systemctl enable --now openclaw-gateway`
+
+## mihomo（代理内核）
+
+已安装 Mihomo v1.19.34，当前**无机场订阅**，按直连模式运行（`127.0.0.1:7890`）。
+拿到订阅后编辑 `mihomo/config.yaml` 的 `proxy-providers` 段并 `systemctl restart mihomo` 即可启用。
